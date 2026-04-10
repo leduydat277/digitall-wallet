@@ -1,0 +1,28 @@
+{
+  "PATH_REQUEST_TRANSACTION": "/api/transaction/requestTransaction",
+  "PATH_CONFIRM_TRANSACTION": "/api/transaction/confirmTransaction",
+  "PATH_VERIFY_TRANSACTION": "/api/transaction/verifyTransaction",
+  "BASIC_TOKEN": "Basic ",
+  "PHONE": "",
+  "PASSWORD": "",
+  "DEVICEID": "",
+  "FIREBASE_TOKEN": "",
+  "NRIC": "",
+  "OTP": "",
+  "BANKACCOUNTID": "",
+  "SERVICES": {
+    "TRANSFER_WALLET": "",
+    "TRANSFER_NRIC": "",
+    "TRANSFER_MOBILE": "",
+    "CASHOUT_AT_AGENT": "",
+    "MOBILE_TOPUP": "",
+    "PAY_MERCHANT": ""
+  },
+  "PHONE_TOPUP_TEST": {
+    "MPT": "",
+    "TELENOR": "",
+    "MYTEL": "",
+    "OOREDO": "",
+    "MECTEL": ""
+  }
+}

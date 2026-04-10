@@ -1,0 +1,80 @@
+diff --git a/node_modules/bson/lib/bson.cjs b/node_modules/bson/lib/bson.cjs
+index 1f1b0b0..9f70ed9 100644
+--- a/node_modules/bson/lib/bson.cjs
++++ b/node_modules/bson/lib/bson.cjs
+@@ -2689,9 +2689,9 @@ function deserializeObject(buffer, index, options, isArray = false) {
+         else if (elementType === BSON_DATA_INT) {
+             value =
+                 buffer[index++] |
+-                    (buffer[index++] << 8) |
+-                    (buffer[index++] << 16) |
+-                    (buffer[index++] << 24);
++                (buffer[index++] << 8) |
++                (buffer[index++] << 16) |
++                (buffer[index++] << 24);
+         }
+         else if (elementType === BSON_DATA_NUMBER && promoteValues === false) {
+             value = new Double(dataview.getFloat64(index, true));
+@@ -2809,9 +2809,9 @@ function deserializeObject(buffer, index, options, isArray = false) {
+                 if (subType === Binary.SUBTYPE_BYTE_ARRAY) {
+                     binarySize =
+                         buffer[index++] |
+-                            (buffer[index++] << 8) |
+-                            (buffer[index++] << 16) |
+-                            (buffer[index++] << 24);
++                        (buffer[index++] << 8) |
++                        (buffer[index++] << 16) |
++                        (buffer[index++] << 24);
+                     if (binarySize < 0)
+                         throw new BSONError('Negative binary type element size found for subtype 0x02');
+                     if (binarySize > totalBinarySize - 4)
+@@ -2834,9 +2834,9 @@ function deserializeObject(buffer, index, options, isArray = false) {
+                 if (subType === Binary.SUBTYPE_BYTE_ARRAY) {
+                     binarySize =
+                         buffer[index++] |
+-                            (buffer[index++] << 8) |
+-                            (buffer[index++] << 16) |
+-                            (buffer[index++] << 24);
++                        (buffer[index++] << 8) |
++                        (buffer[index++] << 16) |
++                        (buffer[index++] << 24);
+                     if (binarySize < 0)
+                         throw new BSONError('Negative binary type element size found for subtype 0x02');
+                     if (binarySize > totalBinarySize - 4)
+@@ -4113,6 +4113,16 @@ var bson = /*#__PURE__*/Object.freeze({
+     serializeWithBufferAndIndex: serializeWithBufferAndIndex,
+     setInternalBufferSize: setInternalBufferSize
+ });
++const OriginalObjectId = ObjectId;
++
++function LegacyObjectId(id) {
++    return new OriginalObjectId(id);
++}
++
++LegacyObjectId.prototype = OriginalObjectId.prototype;
++LegacyObjectId.isValid = OriginalObjectId.isValid;
++LegacyObjectId.createFromHexString = OriginalObjectId.createFromHexString;
++LegacyObjectId.createFromTime = OriginalObjectId.createFromTime;
+ 
+ exports.BSON = bson;
+ exports.BSONError = BSONError;
+@@ -4132,7 +4142,18 @@ exports.Int32 = Int32;
+ exports.Long = Long;
+ exports.MaxKey = MaxKey;
+ exports.MinKey = MinKey;
+-exports.ObjectId = ObjectId;
++/**
++ * backward compatibility:
++ * In BSON 5.x, `ObjectId` is a class and must be called with `new`.
++ * This wrapper allows using `ObjectId("...")` as a function (like in older versions).
++ * 
++ * Note: `ObjectId` is exported as a function wrapper for backward compatibility.
++ *       `ObjectID` (with capital D) exports the original class directly.
++ */
++module.exports.ObjectId = LegacyObjectId;
++module.exports.ObjectID = OriginalObjectId;
++exports.ObjectId = LegacyObjectId;
++exports.ObjectID = OriginalObjectId;
+ exports.Timestamp = Timestamp;
+ exports.UUID = UUID;
+ exports.calculateObjectSize = calculateObjectSize;

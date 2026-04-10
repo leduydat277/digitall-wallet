@@ -1,0 +1,499 @@
+<link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css">
+<link rel="stylesheet" type="text/css" href="/css/font-awesome.min.css">
+<link rel="stylesheet" type="text/css" href="/css/bootstrap-datetimepicker.min.css">
+<link rel="stylesheet" type="text/css" href="/js/chosen/chosen.min.css">
+<link rel="stylesheet" type="text/css" href="/css/imageStyle.css">
+<link rel="stylesheet" type="text/css" href="/css/cropper.min.css">
+<link rel="stylesheet" type="text/css" href="/swalalert/sweetalert2.min.css">
+<style type="text/css">
+	#kyc_form{margin-top:35px;}#kycUpgradeFrom .row{margin-bottom: 24px;}#nrcCode_chzn{width: 80% !important}#overlay{position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(0,0,0,.8);z-index:9999;visibility:hidden;opacity:0;transition:all .5s}#overlay.show{visibility:visible;opacity:1}label{font-weight:500}.btn-block{padding:12px;border-radius:0;font-weight:700}.pd-tb0-lr2{padding:0 2px}.pd-r15{padding:0 15px 0 0}.pd-r0{padding-right: 0 !important}input:focus{outline:0!important}.form__group{position:relative;width:100%}.form__field{font-family:inherit;width:100%;border:0;border-bottom:2px solid #efefef;outline:0;color:#000;padding:7px;background:#efefef;transition:border-color .2s;border-radius:3px}.form__field::placeholder{color:transparent}.form__field:placeholder-shown~.form__label{cursor:text;top:8px;padding-left:7px}.form__label{position:absolute;top:-16px;display:block;transition:.2s;color:#444;font-size:14px;color:#222}.form__field:focus{padding-bottom:6px;font-weight:700;border-width:2px;border-image:linear-gradient(to right,#ee4f4d,#ee4f4d);border-image-slice:1}.form__field:focus~.form__label{position:absolute;top:-16px;display:block;transition:.2s;color:#444;font-weight:700}.form__field:invalid,.form__field:required{box-shadow:none}.radio-frame{margin-right:15px;cursor:pointer;font-size:14px}.option-input{-webkit-appearance:none;-moz-appearance:none;-ms-appearance:none;-o-appearance:none;appearance:none;position:relative;top:5px;right:0;bottom:0;left:0;height:25px;width:25px;transition:all .15s ease-out 0s;background:#cbd1d8;border:none;color:#fff;cursor:pointer;display:inline-block;margin-right:.5rem;outline:0;position:relative;z-index:1000}.option-input:hover{background:#9faab7}.option-input:checked{background:#ee4f4d;outline:0}.option-input:checked::before{height:25px;width:25px;position:absolute;font-family:FontAwesome;content:"\f00c";display:inline-block;text-align:center;line-height:25px}.option-input:checked::after{-webkit-animation:click-wave .65s;-moz-animation:click-wave .65s;animation:click-wave .65s;background:#ee4f4d;content:"";display:block;position:relative;z-index:100}.option-input.radio{border-radius:50%}.option-input.radio::after{border-radius:50%}.field-date{position:relative}.field-date i{position:absolute;right:12px;top:12px}.field-date.hasvalue i{top:35px}@media only screen and (max-width:479px){.field-date i{right:12px;top:12px}}.field-date i{color:#333}.next,.prev,.submit{background-color:#b0232a;padding:5px 10px;color:#fff;text-decoration:none}.result.hide{z-index:0}.result{position:absolute;top:100px;z-index:99999;height:250px;width:90%;left:5%}
+</style>
+
+<div class="container" id="kyc_form">
+	<form action="#" id="kycUpgradeFrom" method="post" enctype="multipart/form-data">
+		<input type="hidden" value="<%= params.token %>" name="token" id="token">
+		<input type="hidden" value="<%= params.deviceId %>" name="deviceId" id="deviceId">
+		<div class="row">
+			<div class="col-xs-12 col-md-4 col-md-push-4">
+				<div class="firstStepFrame">
+					<div class="row">
+						<% portraitList.forEach(function(obj, index){ %>
+			                <div class="col-xs-6 col-xs-push-3">
+			                    <div class="box2">
+			                        <input type="file" accept="image/*" capture="camera" maxw="1018" maxh="720" id="file-<%= obj.id %>" data-typeid="<%= obj.id %>" class="inputfile1 inputfile-5">
+			                        <label for="file-<%= obj.id %>">
+			                            <img class="uploadIcon" src="/images/icons8-camera-48.png">
+			                            <span class="filename"></span>
+			                        </label>
+			                        <img id="<%= 'previewimage' + obj.id %>" class="previewimage" src="" alt="">
+			                        <div class="fileLabel">
+			                        	<div class="text-center"><%= obj.name %></div>
+			                        </div>
+			                    </div>
+			                    
+			                </div>
+			                <input type="hidden" id="<%= obj.id %>" name="<%= obj.id %>" value="">
+			                <div class="<%= 'result result_' + obj.id %> hide"></div>
+			                <div class="btn-frame btnFrame<%= obj.id %> hide">
+			                    <div class="btn btn-tiny <%= "save_" + obj.id %>"><i class="fa fa-crop"> Confirm</i></div>
+			                    <div class="btn btn-tiny <%= "rotate_" + obj.id %>"><i class="fa fa-rotate-right"></i></div>
+			                    <div class="btn btn-tiny <%= "zoomIn_" + obj.id %>"><i class="fa fa-search-plus"></i></div>
+			                    <div class="btn btn-tiny <%= "zoomOut_" + obj.id %>"><i class="fa fa-search-minus"></i></div>
+			                    <div class="btn btn-tiny <%= "reset_" + obj.id %>"><i class="fa fa-refresh"></i></div>
+			                </div>
+
+			            <% }) %>
+			        </div>
+
+					<div class="row">
+						<div class="col-xs-12">
+							<div class="form__group field">
+							  <input type="input" class="form__field" placeholder="Please enter your name" name="name" value="<%= objUser.name %>" id='name' required />
+							  <label for="name" class="form__label">Name (*)</label>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-xs-12">
+							<div class="form__group field field-date">
+		                      <i class="fa fa-calendar white"></i>        
+							  <input type="input" class="form__field datepicker" placeholder="Birth Date" id="birth_date" name="birth" value="<%= objUser.birth %>" data-date-format="YYYY-MM-DD" data-pick-date="true" data-pick-time="false" readonly="" data-language="en" placeholder="Birth Date"/>
+							  <label for="birth_date" class="form__label">Birth Date (*)</label>
+							</div>
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="col-xs-12">
+							<label for="" class="form__label">Gender (*)</label>
+							<div class="form__group">
+								<label class="radio-frame">
+									<input type="radio" class="option-input radio" name="gender" value="male" <%= objUser.gender == "Male" ? "checked" : "" %>/>
+								    Male
+								</label>
+
+								<label class="radio-frame">
+								    <input type="radio" class="option-input radio" name="gender" value="female" <%= objUser.gender == "Female" ? "checked" : "" %>/>
+								    Female
+								</label>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-xs-12">
+							<label for="" class="form__label">Select NRIC Type (*)</label>
+							<div class="form__group">
+								<label class="radio-frame">
+									<input type="radio" class="option-input radio rdoNricType" value="newFromat" name="nricType" checked />
+								    New NRIC
+								</label>
+
+								<label class="radio-frame">
+								    <input type="radio" class="option-input radio rdoNricType" value="oldFromat" name="nricType" />
+								    Old NRIC
+								</label>
+
+								<label class="radio-frame">
+								    <input type="radio" class="option-input radio rdoNricType" value="passport" name="nricType" />
+								    Passport
+								</label>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-xs-12 col-md-12">
+		                    <div class="form-group">
+		                        <div class="row" id="nrcNewFrame">
+		                            <div class="col-xs-3 col-md-3 pd-r0">
+		                                <select class="chosen" name="nrcCode" id="nrcCode" required="">
+		                                    <% nricData.NRC_CODES.forEach(function(codeNo){ %>
+		                                        <option value="<%= codeNo %>">
+		                                        <%= codeNo %></option>
+		                                    <% }) %>
+		                                </select> <span>/</span>
+		                            </div>
+		                            <div class="col-xs-4 col-md-4 pd-tb0-lr2">
+		                                <input type="hidden" id="nrcTspCodeNo" value="">
+		                                <select class="chosen" name="nrcTspCode" id="nrcTspCode" required="">
+		                                    <option value="">Choose TspCode</option>
+		                                </select>
+		                            </div>
+		                            <div class="col-xs-2 col-md-2 pd-tb0-lr2">
+		                                <select class="chosen" name="nrcType" id="nrcType" required="">
+		                                    <% nricData.NRC_TYPES.forEach(function(type){ %>
+		                                        <option value="<%= type %>" >
+		                                        <%= type %></option>
+		                                    <% }) %>
+		                                </select>
+		                            </div>
+		                            <div class="col-xs-3 col-md-3 pd-r15">
+		                            	<div class="form__group field">
+		                                	<input class="form__field" type="text" maxlength="6" id="nricNew" name="nrcNo" value="" placeholder="NRIC No">
+										  	<label for="nricNew" class="form__label">NRIC No</label>
+										</div>
+		                            </div>
+		                        </div>
+		                        <div class="row hide" id="nrcOldFrame">
+		                        	<div class="col-xs-12">
+										<div class="form__group field">
+		                                	<input class="form__field" type="text" maxlength="25" id="nrcOldNo" name="nrcOldNo" placeholder="NRIC" value="">
+										  	<label for="nrcOldNo" class="form__label">Please Enter NRIC Number</label>
+										</div>
+									</div>
+		                        </div>
+
+		                        <div class="hide" id="passportFrame">
+			                        <div class="row">
+			                        	<div class="col-xs-3">
+			                        		<select class="chosen" name="countryCode" id="countryCode" required="">
+			                                    <% countryCodes.forEach(function(objCCodes){ %>
+			                                        <option value="<%= objCCodes.Code %>">
+			                                        <%= objCCodes.Code %></option>
+			                                    <% }) %>
+			                                </select>
+			                        	</div>
+			                        	<div class="col-xs-9">
+											<div class="form__group field">
+			                                	<input class="form__field" type="text" maxlength="25" id="passportNo" name="nrcOldNo" value="" placeholder="Passport">
+											  	<label for="passportNo" class="form__label">Please Enter Passport Number</label>
+											</div>
+										</div>
+			                        </div>
+
+			                        <div class="row">
+										<div class="col-xs-12">
+											<div class="form__group field field-date">
+						                      <i class="fa fa-calendar white"></i>        
+											  <input type="input" class="form__field datepicker" placeholder="Expiry Date" id="ppExpireDate" name="ppExpireDate" value="<%= objUser.expireDate %>" data-date-format="YYYY-MM-DD" data-pick-date="true" data-pick-time="false" readonly="" data-language="en" placeholder="Expiry Date"/>
+											  <label for="ppExpireDate" class="form__label">Expiry Date (*)</label>
+											</div>
+										</div>
+									</div>
+
+			                    </div>
+		                    </div>
+		                </div>
+					</div>
+
+					<div id="nricImagesFrame">
+						<div class="row">
+							<div class="col-xs-12">
+								<label for="" class="form__label">Upload NRIC Images (*)</label>
+							</div>
+						</div>
+						<div class="row">
+			                <% documentList.forEach(function(obj, index){ %>
+			                    <div class="col-xs-6 col-md-6">
+			                        <div class="box2">
+			                            <input type="file" accept="image/*" capture="camera" maxw="1018" maxh="720" id="file-<%= obj.id %>" data-typeid="<%= obj.id %>" class="inputfile1 inputfile-5">
+			                            <label for="file-<%= obj.id %>">
+			                            	<img class="uploadIcon" src="/images/icons8-camera-48.png">
+			                                <!-- <figure>
+			                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="17" viewBox="0 0 20 17">
+			                                        <path d="M10 0l-5.2 4.9h3.3v5.1h3.8v-5.1h3.3l-5.2-4.9zm9.3 11.5l-3.2-2.1h-2l3.4 2.6h-3.5c-.1 0-.2.1-.2.1l-.8 2.3h-6l-.8-2.2c-.1-.1-.1-.2-.2-.2h-3.6l3.4-2.6h-2l-3.2 2.1c-.4.3-.7 1-.6 1.5l.6 3.1c.1.5.7.9 1.2.9h16.3c.6 0 1.1-.4 1.3-.9l.6-3.1c.1-.5-.2-1.2-.7-1.5z"></path>
+			                                    </svg>
+			                                </figure>  -->
+			                                <span class="filename"></span>
+			                            </label>
+			                            <img id="<%= 'previewimage' + obj.id %>" class="previewimage" src="" alt="">
+			                            <div class="fileLabel">
+				                        	<div class="text-center"><%= obj.name %></div>
+				                        </div>
+			                        </div>
+			                        
+			                    </div>
+			                    <input type="hidden" id="<%= obj.id %>" name="<%= obj.id %>" value="">
+			                    <div class="<%= 'result result_' + obj.id %> hide"></div>
+			                    <div class="btn-frame btnFrame<%= obj.id %> hide">
+			                        <div class="btn btn-tiny <%= "save_" + obj.id %>"><i class="fa fa-crop"> Confirm</i></div>
+			                        <div class="btn btn-tiny <%= "rotate_" + obj.id %>"><i class="fa fa-rotate-right"></i></div>
+			                        <div class="btn btn-tiny <%= "zoomIn_" + obj.id %>"><i class="fa fa-search-plus"></i></div>
+			                        <div class="btn btn-tiny <%= "zoomOut_" + obj.id %>"><i class="fa fa-search-minus"></i></div>
+			                        <div class="btn btn-tiny <%= "reset_" + obj.id %>"><i class="fa fa-refresh"></i></div>
+			                    </div>
+
+			                <% }) %>
+				        </div>
+				    </div>
+
+		            <div id="passportImageFrame" class="hide">
+		            	<div class="row">
+							<div class="col-xs-12">
+								<label for="" class="form__label">Upload Passport Image (*)</label>
+							</div>
+						</div>
+						<div class="row">
+			                <% passportList.forEach(function(obj, index){ %>
+			                    <div class="col-xs-6 col-md-6">
+			                        <div class="box2">
+			                            <input type="file" accept="image/*" capture="camera" maxw="1018" maxh="720" id="file-<%= obj.id %>" data-typeid="<%= obj.id %>" class="inputfile1 inputfile-5">
+			                            <label for="file-<%= obj.id %>">
+			                            	<img class="uploadIcon" src="/images/icons8-camera-48.png">
+			                                <span class="filename"></span>
+			                            </label>
+			                            <img id="<%= 'previewimage' + obj.id %>" class="previewimage" src="" alt="">
+			                            <div class="fileLabel">
+				                        	<div class="text-center"><%= obj.name %></div>
+				                        </div>
+			                        </div>
+			                        
+			                    </div>
+			                    <input type="hidden" id="<%= obj.id %>" name="<%= obj.id %>" value="">
+			                    <div class="<%= 'result result_' + obj.id %> hide"></div>
+			                    <div class="btn-frame btnFrame<%= obj.id %> hide">
+			                        <div class="btn btn-tiny <%= "save_" + obj.id %>"><i class="fa fa-crop"> Confirm</i></div>
+			                        <div class="btn btn-tiny <%= "rotate_" + obj.id %>"><i class="fa fa-rotate-right"></i></div>
+			                        <div class="btn btn-tiny <%= "zoomIn_" + obj.id %>"><i class="fa fa-search-plus"></i></div>
+			                        <div class="btn btn-tiny <%= "zoomOut_" + obj.id %>"><i class="fa fa-search-minus"></i></div>
+			                        <div class="btn btn-tiny <%= "reset_" + obj.id %>"><i class="fa fa-refresh"></i></div>
+			                    </div>
+
+			                <% }) %>
+			            </div>
+					</div>
+
+					<div class="row">
+						<div class="col-xs-12">
+							<div class="form__group field">
+							  <input type="input" class="form__field" placeholder="Please enter your email" name="email" value="<%= objUser.email %>" id='email' />
+							  <label for="email" class="form__label">Email (Optional)</label>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-xs-12">
+							<div class="form__group field">
+							  <input type="input" class="form__field" placeholder="Address" name="address" value="<%= objUser.address %>" id='address' />
+							  <label for="address" class="form__label">Address (Optional)</label>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="row hide" id="otpFrame">
+					<div class="col-xs-12">
+						<div class="form__group field">
+							<input type="input" class="form__field" placeholder="Please enter OTP" name="otp" id='otp' required />
+							<label for="otp" class="form__label">Please Enter OTP</label>
+						</div>
+						
+						<a href="#" class="pull-right" id="resendOtpBtn">Resend OTP</a>
+					</div>
+				</div>
+				
+
+				<div class="row">
+					<div class="col-xs-12">
+						<input id="nextBtn" class="btn btn-danger btn-block" type="button" value="Next">
+						<input id="submitBtn" class="btn btn-danger btn-block hide" type="button" value="Upgrade">
+					</div>
+				</div>
+
+				<span id='nricJSON' hidden>
+				    <%= JSON.stringify(nricData.CODE_TOWNSHIP); %>
+				</span>
+			</div>
+		</div>
+	</form>
+</div>
+<div id="overlay"></div>
+
+<% 
+partialScript =`
+				<script src="/js/moment.js"></script>
+				<script src="/js/datepicker.min.js"></script>
+				<script src="/js/bootstrap-datetimepicker.min.js"></script>
+				<script src="/js/chosen/chosen.jquery.min.js"></script>
+				<script src="/js/cropper.min.js"></script>
+				<script src="/js/imageCrop.js"></script>
+				<script src="/swalalert/sweetalert2.min.js"></script>
+				
+				<script type="text/javascript">
+					//datepicker
+					// $(".datepicker").each(function(){$(this).datepicker({format:"yyyy-mm-dd",endDate:"-1d",autoclose:!0,orientation:"left bottom"})});
+					$("#birth_date").datepicker({format:"yyyy-mm-dd", endDate:"-1d",autoclose:!0,orientation:"left bottom"});
+					$("#ppExpireDate").datepicker({format:"yyyy-mm-dd", autoclose:!0,orientation:"left bottom"});
+
+					//handleNricType
+				    $(".rdoNricType").change(function(){"newFromat"==$("input:radio[name=nricType]:checked").val()?($("#nrcNewFrame").removeClass("hide"),$("#nrcOldFrame").addClass("hide"),$("#passportFrame").addClass("hide"),$("#passportImageFrame").addClass("hide"),$("#nricImagesFrame").removeClass("hide")):"oldFromat"==$("input:radio[name=nricType]:checked").val()?($("#nrcNewFrame").addClass("hide"),$("#nrcOldFrame").removeClass("hide"),$("#passportFrame").addClass("hide"),$("#passportImageFrame").addClass("hide"),$("#nricImagesFrame").removeClass("hide")):($("#nrcNewFrame").addClass("hide"),$("#nrcOldFrame").addClass("hide"),$("#passportFrame").removeClass("hide"),$("#passportImageFrame").removeClass("hide"),$("#nricImagesFrame").addClass("hide"))});
+				    
+				    //nricDropDownHandle
+				    function getNrcTspCodes(e,o,s){var t=$(o).val();$(s).empty(),result=JSON.parse($("#nricJSON").text()),result.map(o=>{if(o.stateDiviNo==e){var r="";o.townships.sort(),o.townships.map(e=>{t&&(r=e==t?"selected":""),options='<option value="'+e+'" '+r+">"+e+"</option>",$(s).append(options)})}}),$(s).trigger("liszt:updated")}var nrcCode=$("#nrcCode").val();getNrcTspCodes(nrcCode,"#nrcTspCodeNo","#nrcTspCode"),$("#nrcCode").change(function(){var e=$(this).val();e&&getNrcTspCodes(e,"#nrcTspCodeNo","#nrcTspCode")});
+
+				    $('.chosen').chosen({disable_search: true});
+
+				    function checkFormValidate(){
+				    	let name = $("#name").val();
+				    	let birth_date = $("#birth_date").val();
+				    	let gender = $("input:radio[name=gender]:checked").val();
+				    	if(!name || !birth_date || !gender){
+				    		return false;
+				    	}
+				    	nricType = $("input:radio[name=nricType]:checked").val();
+				    	if(nricType == "newFromat" || nricType == 'oldFromat'){
+				    		var nrcFront = $("#nrcFront").val();
+				    		var nrcBack = $("#nrcBack").val();
+				    		if(!nrcFront || !nrcBack){
+				    			return false;
+				    		}
+
+				    		let nricNew = $("#nricNew").val();
+				    		if(nricType == 'newFromat' && !nricNew){
+				    			return false;
+				    		}
+
+				    		let nrcOldNo = $("#nrcOldNo").val();
+				    		if(nricType == 'oldFromat' && !nrcOldNo){
+				    			return false;
+				    		}
+				    	}else{
+				    		var passportNo = $("#passportNo").val();
+				    		var ppExpireDate = $("#ppExpireDate").val();
+				    		var passport = $("#passport").val();
+
+				    		if(!passportNo || !ppExpireDate || !passport){
+				    			return false;
+				    		}
+				    	}
+
+				    	return true;
+				    }
+
+				    function swalalert(title, text, icon){
+		            	Swal.fire({
+						    title: title,
+						    text: text,
+						    icon: icon,
+						    timer: 5000,
+						    timerProgressBar: true,
+						});
+		            }
+
+				    //handleNextBtn 1stStepRequestOTP
+				    $("#nextBtn, #resendOtpBtn").click(() => {
+				    	let validateStatus = checkFormValidate();
+				    	if(!validateStatus){
+				    		swalalert('Require fields', "Please enter required fields.", "error");
+				    		return false;
+				    	}
+					    var token = $("#token").val();
+					    var deviceId = $("#deviceId").val();
+					    fetch('/api/user/requestUpdateFullKYC', {
+					        method: 'POST',
+					        body: {
+					            "deviceId": deviceId
+					        },
+					        headers: new Headers({
+					            'Authorization': 'Bearer ' + token
+					        }),
+					    }).then(response => {
+					    	return response.json();
+					    }).then(data => {
+					    	if(data.err == 200){
+					    		swalalert("OTP Send!", data.message, "success");
+							    $("#nextBtn").addClass('hide');
+							    $("#submitBtn").removeClass('hide');
+							    $("#otpFrame").removeClass('hide');
+								$("#resendOtpBtn").addClass('hide');
+
+					    	}else{
+					    		swalalert("Something Went Wrong!", data.message, "error");
+					    	}
+					    });
+					    
+					});
+
+				    //b64toBlob
+				    function b64toBlob(b64Data, contentType='', sliceSize=512){const byteCharacters=atob(b64Data); const byteArrays=[]; for (let offset=0; offset < byteCharacters.length; offset +=sliceSize){const slice=byteCharacters.slice(offset, offset + sliceSize); const byteNumbers=new Array(slice.length); for (let i=0; i < slice.length; i++){byteNumbers[i]=slice.charCodeAt(i);}const byteArray=new Uint8Array(byteNumbers); byteArrays.push(byteArray);}const blob=new Blob(byteArrays,{type: contentType}); return blob;}
+		            function convertFileBlobData(base64Data, fileName){if (base64Data.includes("base64")){var block=base64Data.split(";"); var contentType=block[0].split(":")[1]; var b64Data=block[1].split(",")[1]; blob=b64toBlob(b64Data, contentType); return new File([blob], fileName);}else{return base64Data;}}
+
+		            function getFormData(){
+		            	var token = $("#token").val();
+				    	var deviceId = $("#deviceId").val();
+				    	const formData = new FormData();
+				    	var portrait = $("#portrait").val();
+						var nrcFront = $("#nrcFront").val();
+						var nrcBack = $("#nrcBack").val();
+						var passport = $("#passport").val();
+
+						formData.append('name', 	$("#name").val());
+						formData.append('deviceId', deviceId);
+						formData.append('gender', 	$("input:radio[name=gender]:checked").val());
+						formData.append('birth', 	$("#birth_date").val());
+						formData.append('email', 	$("#email").val());
+						formData.append('otp', 		$("#otp").val());
+						nricType = $("input:radio[name=nricType]:checked").val();
+						formData.append('nricType', nricType);
+						
+						var nrcdata ={	
+										code: $("#nrcCode").val(),
+										name: $("#nrcTspCode").val(),
+										type: $("#nrcType").val(), 
+										number: $("#nricNew").val()
+									};
+						var nrcData2nd = {code:"", name:"", type:"", number: ""};
+						formData.append('nric', 	nricType =='newFromat' ? JSON.stringify(nrcdata) : JSON.stringify(nrcData2nd));
+						formData.append("oldNric", 	$("#nrcOldNo").val());
+						var passportInfo = {
+											countryCode: $("#countryCode").val(),
+											passportNo: $("#passportNo").val(),
+											expireDate: $("#ppExpireDate").val()
+						};
+						var passportInfo2 = {countryCode:"",passportNo: "", expireDate:""};
+						formData.append("passportInfo", 	nricType=='passport' ? JSON.stringify(passportInfo) : JSON.stringify(passportInfo2));
+					    formData.append("method", "OTP");
+
+					    formData.append("nricFront", convertFileBlobData(nrcFront, "nrcFront.jpg"));
+					    formData.append("nricBack", convertFileBlobData(nrcBack, "nrcBack.jpg"));
+					    formData.append("photo", convertFileBlobData(portrait, "portrait.jpg"));
+					    formData.append("passport", convertFileBlobData(passport, "passport.jpg"));
+
+					    formData.append("webview", true );
+					    return formData;
+		            }
+
+		            
+
+				    $("#submitBtn").click( async () => {
+				    	let validateStatus = checkFormValidate();
+				    	if(!validateStatus){
+				    		swalalert('Require fields', "Please enter required fields.", "error");
+				    		return false;
+				    	}
+				    	document.getElementById("submitBtn").disabled = true;
+				    	var token = $("#token").val();
+				    	var deviceId = $("#deviceId").val();
+				    	var formData = getFormData();
+				    	fetch('/api/webview/user/verifyUpdateKYC', {
+						  	method: 'POST',
+						  	body: formData,
+						  	headers: new Headers({
+					            'Authorization': 'Bearer ' + token
+					        })
+						})
+						.then(response => {
+					    	return response.json();
+					    })
+						.then((data) => {
+				    		document.getElementById("submitBtn").disabled = false;
+							if(data.err == 200){
+								swalalert("Success", data.message, "success");
+								window.location.href = "/api/webview/kycUpgrade?token="+token+"&deviceId="+deviceId;
+							}else{
+								$("#resendOtpBtn").removeClass('hide');
+								swalalert("Something Went Wrong.", data.message, "error");
+								return false;
+							}
+						})
+						.catch((error) => {
+				    		document.getElementById("submitBtn").disabled = false;
+				    		return false;
+						});
+				    })
+				</script>`;
+%>
+<% block('localScripts', partialScript) %>

@@ -1,0 +1,67 @@
+// let Queue = require('bull');
+// let moment = require('moment');
+
+// const queues = {}, subscribers = {}; //companyId: eventName: queue
+// const queuesOpts = { "removeOnComplete": true, "removeOnFail": true }
+// const eventHandlers = {
+//     'parallel': require('./eventHandler/singleCronjobHandler.js'),
+//     'sequence': require('./eventHandler/batchCronjobHandler.js'),
+//     'job': require('./eventHandler/jobHandler.js')
+// };
+
+// const EVENT_TYPE = {
+//     SEQUENCE: 'sequence',
+//     PARALLEL: 'parallel',
+//     JOB: 'job'
+// }
+
+// let initProducers = function () {
+//     Object.keys(eventHandlers).forEach(eventName => {
+//         queues[eventName] = queues[eventName] || new Queue(sails.config.queueGroup + eventName, sails.config.redis, {
+//             ...queuesOpts,
+//             limiter: {
+//                 max: 1,
+//                 duration: 10
+//             }
+//         });
+//     })
+// }
+
+// let publishEvent = function (eventName, eventData) {
+//     log.logFile('eventStream', 'publishEvent', 'event', { event: eventData, eventName, timestamp: new Date().toLocaleString() });
+//     if (eventName && queues[eventName])
+//         return queues[eventName].add(eventData, queuesOpts);
+//     //APIEventError.create({ category: 'publish_event', companyId, eventName, metadata: eventData, note: 'Event or Company not found' }).then(rs => { });
+// }
+
+
+// let subscribeEvent = function (eventName) {
+//     // console.log('subscribe: ', eventName)
+//     if (subscribers[eventName]) {
+//         //already
+//         return false;
+//     }
+//     if (!queues[eventName]) {
+//         log.logFile('eventStream', 'subscribeEvent', 'QUEUE NOT FOUND', { eventName })
+//         return false;
+//     }
+
+//     subscribers[eventName] = queues[eventName];
+//     queues[eventName].process(1, eventHandlers[eventName]);
+//     return true;
+// }
+
+// let initConsumers = function () {
+//     subscribeEvent('sequence');
+//     // Object.keys(eventHandlers).forEach(eventName => {
+//     //     let success = subscribeEvent(eventName);
+//     // })
+// }
+
+// //chuongla
+// let initEventQueue = () => {
+//     initProducers();
+//     initConsumers();
+// }
+
+// module.exports = { publishEvent, subscribeEvent, initEventQueue, EVENT_TYPE }

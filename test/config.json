@@ -1,0 +1,6 @@
+{
+  "API_URL": "",
+  "PATH_REQUEST_TRANSACTION": "/api/transaction/requestTransaction",
+  "PATH_CONFIRM_TRANSACTION": "/api/transaction/confirmTransaction",
+  "PATH_VERIFY_TRANSACTION": "/api/transaction/verifyTransaction"
+}

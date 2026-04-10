@@ -1,0 +1,103 @@
+██████╗ ███████╗██████╗  ██████╗ ██████╗ ████████╗
+██╔══██╗██╔════╝██╔══██╗██╔═══██╗██╔══██╗╚══██╔══╝
+██████╔╝█████╗  ██████╔╝██║   ██║██████╔╝   ██║   
+██╔══██╗██╔══╝  ██╔═══╝ ██║   ██║██╔══██╗   ██║   
+██║  ██║███████╗██║     ╚██████╔╝██║  ██║   ██║   
+╚═╝  ╚═╝╚══════╝╚═╝      ╚═════╝ ╚═╝  ╚═╝   ╚═╝   
+                                                  
+==================================================
+
+This report highlights various issues that may need to be addressed before your app will work with Sails 1.0.
+After implementing these suggestions, some good next steps are:
+* Address the issues in this report, and run the updater again with --reportOnly to regenerate the report.
+  Repeat until there are no more issues!
+* Review the full migration guide at: https://github.com/balderdashy/sails-docs/blob/1.0/upgrading/To1.0.md
+* Attempt to lift and run your app with Sails 1.0.
+* See http://sailsjs.com/support for support options!
+
+
+┌─┐┌┬┐┌┬┐   ┬─┐┌─┐┌┬┐┌─┐┬  ┬┌─┐  ┌─┐┌┐┌┌┬┐  ┌─┐┌─┐┬  ┬┌─┐  ┌┬┐┌─┐┌┬┐┬ ┬┌─┐┌┬┐┌─┐
+├─┤ ││ ││   ├┬┘├┤ ││││ │└┐┌┘├┤   ├─┤│││ ││  └─┐├─┤└┐┌┘├┤   │││├┤  │ ├─┤│ │ ││└─┐
+┴ ┴─┴┘─┴┘┘  ┴└─└─┘┴ ┴└─┘ └┘ └─┘  ┴ ┴┘└┘─┴┘  └─┘┴ ┴ └┘ └─┘  ┴ ┴└─┘ ┴ ┴ ┴└─┘─┴┘└─┘
+
+In Sails 1.0, records no longer support .add() and .remove() for adding and removing
+child records in a collection attribute.  Records also don't support the .save() method.
+Instead, use the model class methods
+`.update()`, `.addToCollection()`, `.removeFromCollection()` and `.replaceCollection()`.
+
+Found the following possible references to `.add()`, `.remove() and `.save()`:
+
+* .save() in api/models/BruteForce.js:39
+* .save() in api/models/BruteForce.js:61
+* .save() in api/models/BruteForce.js:71
+* .save() in api/models/Currency.js:45
+* .save() in api/models/Customer.js:307
+* .save() in api/models/NeonMessage.js:78
+* .save() in api/models/NeonMessage.js:85
+* .save() in api/models/NeonMessage.js:91
+* .save() in api/models/NeonMessage.js:97
+* .save() in api/models/NeonMessage.js:103
+* .save() in api/models/NeonMessage.js:107
+* .save() in api/models/NeonMessage.js:182
+* .save() in api/models/NeonMessage.js:244
+* .save() in api/models/NeonMessage.js:254
+* .save() in api/models/NeonMessage.js:264
+* .save() in api/models/NeonMessage.js:273
+* .save() in api/models/NeonMessage.js:282
+* .save() in api/models/NeonMessage.js:289
+* .save() in api/models/NeonMessage.js:300
+* .save() in api/models/NeonMessage.js:323
+* .save() in api/models/NeonMessage.js:333
+* .save() in api/models/NeonMessage.js:370
+* .save() in api/models/OTP.js:118
+* .save() in api/models/OTP.js:122
+* .save() in api/models/OTP.js:150
+* .save() in api/models/OTP.js:158
+* .save() in api/models/ReportDay.js:43
+* .save() in api/models/ReportGL.js:255
+* .save() in api/models/ReportGL.js:352
+* .save() in api/models/ReportTransaction.js:57
+* .save() in api/models/ReportTransaction.js:128
+* .save() in api/models/ReportTransaction.js:194
+* .save() in api/models/ReportTransaction.js:274
+* .save() in api/models/Test.js:1439
+* .save() in api/models/Test.js:2196
+* .save() in api/models/TransValidation.js:232
+* .save() in api/models/TransValidation.js:253
+* .save() in api/models/TransValidation.js:288
+* .save() in api/models/TransValidation.js:309
+* .save() in api/models/Transaction.js:509
+* .save() in api/models/Transaction.js:556
+* .save() in api/models/Transaction.js:579
+* .save() in api/models/Transaction.js:580
+* .save() in api/models/Transaction.js:722
+* .save() in api/models/Core/Device.js:42
+* .save() in api/models/Core/Task.js:54
+* .save() in api/models/Core/Task.js:68
+* .save() in api/models/Core/Task.js:82
+* .save() in api/models/Core/Task.js:96
+* .save() in api/controllers/BankAccountController.js:221
+* .save() in api/controllers/BillerController.js:319
+* .save() in api/controllers/BiometricController.js:65
+* .save() in api/controllers/BiometricController.js:106
+* .save() in api/controllers/OfficerController.js:244
+* .save() in api/controllers/RequestController.js:154
+* .save() in api/controllers/TransactionController.js:192
+* .save() in api/controllers/TransactionController.js:214
+* .save() in api/controllers/TransactionController.js:896
+* .save() in api/controllers/TransactionController.js:976
+* .save() in api/controllers/UserController.js:260
+* .save() in api/controllers/UserController.js:342
+* .save() in api/controllers/UserController.js:715
+* .save() in api/controllers/UserController.js:1245
+* .save() in api/controllers/UserController.js:1292
+* .save() in api/controllers/UserController.js:1335
+* .save() in api/controllers/UserController.js:1364
+* .save() in api/controllers/Core/NotificationController.js:142
+* .save() in api/controllers/Core/TaskController.js:73
+
+See the reference docs for more info:
+.update(): https://sailsjs.com/docs/reference/waterline/models/update
+.addToCollection(): https://sailsjs.com/docs/reference/waterline/models/addToCollection
+.removeFromCollection(): https://sailsjs.com/docs/reference/waterline/models/removeFromCollection
+.replaceCollection(): https://sailsjs.com/docs/reference/waterline/models/replaceCollection

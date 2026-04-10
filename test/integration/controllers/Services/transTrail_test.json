@@ -1,0 +1,100 @@
+{
+  "id": "680616e1be390657d836a9ac",
+  "code": "230576337156",
+  "userId": "668e425857439a3bdcf979f9",
+  "client": "customer",
+  "serviceId": "6806060b4f3918abf5f1e8ba",
+  "serviceName": "directional integration test",
+  "serviceVersion": 2,
+  "inputMessage": {
+    "SERVICEID": "6806060b4f3918abf5f1e8ba",
+    "SENDERPHONE": "71122008",
+    "SENDERCLIENT": "customer",
+    "RECEIVERPHONE": "78546534",
+    "RECEIVERCLIENT": "customer",
+    "AMOUNT": 1000,
+    "CURRENCY": "USD",
+    "MESSAGE": "Ttt",
+    "DEVICEID": "0063472e831d8b26",
+    "url": "/api/transaction/requestTransaction",
+    "ip": "::1"
+  },
+  "outputMessage": {
+    "SERVICEID": "6806060b4f3918abf5f1e8ba",
+    "OFFERID": "64e48c7bea78a5c421904f87",
+    "AMOUNT": 1000,
+    "CURRENCY": "USD",
+    "DEVICEID": "0063472e831d8b26",
+    "SENDERPHONE": "71122008",
+    "SENDERCLIENT": "customer",
+    "SENDERID": "668e45e757439a3bdcf97a02",
+    "MESSAGE": "Ttt",
+    "RECEIVERPHONE": "78546534",
+    "RECEIVERCLIENT": "customer",
+    "SENDERUSERID": "668e425857439a3bdcf979f9",
+    "TOTALAMOUNT": 1000,
+    "TRANSREFID": "680616e1be390657d836a9ac"
+  },
+  "transStepLog": {
+    "1": {
+      "timestamp": "2025-04-21T09:58:57.170Z",
+      "validateFields": [{
+        "fieldName": "SERVICEID",
+        "fieldValue": "6806060b4f3918abf5f1e8ba",
+        "status": 0,
+        "errorCode": 9022,
+        "errorMsg": ""
+      }, {
+        "fieldName": "OFFERID",
+        "fieldValue": "64e48c7bea78a5c421904f87",
+        "status": 0,
+        "errorCode": 9002,
+        "errorMsg": ""
+      }, {
+        "fieldName": "AMOUNT",
+        "fieldValue": 1000,
+        "status": 0,
+        "errorCode": 9011,
+        "errorMsg": ""
+      }, {
+        "fieldName": "CURRENCY",
+        "fieldValue": "USD",
+        "status": 0,
+        "errorCode": 9012,
+        "errorMsg": ""
+      }, {
+        "fieldName": "DEVICEID",
+        "fieldValue": "0063472e831d8b26",
+        "status": 0,
+        "errorCode": 9017,
+        "errorMsg": ""
+      }, {
+        "fieldName": "SENDERPHONE",
+        "fieldValue": "71122008",
+        "status": 0,
+        "errorCode": 9004,
+        "errorMsg": ""
+      }, {
+        "fieldName": "SENDERCLIENT",
+        "fieldValue": "customer",
+        "status": 0,
+        "errorCode": 9005,
+        "errorMsg": ""
+      }, {
+        "fieldName": "SENDERID",
+        "fieldValue": "668e45e757439a3bdcf97a02",
+        "status": 0,
+        "errorCode": 9003,
+        "errorMsg": ""
+      }]
+    }
+  },
+  "transStep": 1,
+  "status": "init",
+  "processedBy": {
+    "id": "668e425857439a3bdcf979f9",
+    "name": "TUAN",
+    "phone": "71122008",
+    "client": "customer"
+  }
+}

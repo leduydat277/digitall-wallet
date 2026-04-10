@@ -1,0 +1,54 @@
+<!-- views/notification/show.ejs -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification Page</title>
+</head>
+<style>
+  * {
+    font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  }
+
+  .background-body {
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.12);
+    justify-content: center;
+    display: flex;
+  }
+
+  .body-container {
+    margin-top: 10vh;
+    width: 50%;
+    height: 30%;
+    text-align: center;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    justify-content: center;
+  }
+</style>
+
+<body>
+  <div>
+    <div class='background-body'>
+      <div class='body-container'>
+        <img width='10%' style="min-width: 50px" src=<%=data.icon %> />
+        <h2>
+          <%= data.title %>
+        </h2>
+        <p>
+          <%- data.content.replace(/\n/g, '<br>' ) %>
+        </p>
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

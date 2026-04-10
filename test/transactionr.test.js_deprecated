@@ -1,0 +1,255 @@
+const config = require('./transaction');
+const { callApi, callFunc, mapData } = require('./func');
+//jest.setTimeout(10000);
+
+let newDevice = Math.floor(10000000 + Math.random() * 90000000);
+
+let dataCache = {};
+
+describe('[SUBSCRIBER] Login', () => {
+    let path = '/api/user/login'
+    let cases = [
+        {
+            args: { password: config.PASSWORD, phone: '09999999999', firebaseToken: config.FIREBASE_TOKEN, deviceId: config.DEVICEID },
+            expected: 8027, name: ' Should not able to login with unregistered phone number', case: 3, duration: 1000
+        },
+        {
+            args: { password: config.PASSWORD, phone: '09', firebaseToken: config.FIREBASE_TOKEN, deviceId: config.DEVICEID },
+            expected: 8003, name: ' Should not able to login with incorrect phone number. (eg.09abcd)', case: 2, duration: 1000
+        },
+        {
+            args: { password: '279700', phone: config.PHONE, firebaseToken: config.FIREBASE_TOKEN, deviceId: config.DEVICEID },
+            expected: 8002, name: 'Should not able to login with old device & wrong password.', case: 2, duration: 1000
+        },
+        {
+            args: { password: config.PASSWORD, phone: config.PHONE, firebaseToken: config.FIREBASE_TOKEN, deviceId: config.DEVICEID },
+            expected: 200, name: '[Correct] Should be able to login with old device.', case: 1, duration: 2000,
+            mapping: [
+                { name: 'bearerToken', variable: 'token.token', datatype: 'string' }
+            ]
+        },
+        {
+            args: { password: config.PASSWORD, phone: config.PHONE, firebaseToken: config.FIREBASE_TOKEN, deviceId: newDevice },
+            expected: 8028, name: '[Correct] Should be able to login with unknown device.', case: 2, duration: 1000
+        },
+    ]
+    // describe(`[Subscriber] Login `, function () {
+    cases.forEach(function (testcase) {
+
+        test(testcase.name, async function () {
+            let res = await callApi(path, testcase.args, config.BASIC_TOKEN);
+            mapData(res, dataCache, testcase.mapping)
+            // if (testcase.case == 1 && res.err == 200 && res.token) {
+            //     bearerToken = res.token.token
+            // }
+            console.log('check duration: ', res.duration)
+            expect(res.err).toBe(testcase.expected);
+            expect(res.duration).toBeLessThan(testcase.duration);
+        })
+    })
+    // })
+
+
+    // describe.skip('[Subscriber] Login VerifyOTP', () => {
+    //     let link = '/api/user/loginVerifyOTP'
+    //     let cases = [
+    //         {
+    //             args: { password: config.PASSWORD, phone: config.PHONE, firebaseToken: config.FIREBASE_TOKEN, deviceId: config.DEVICEID, otp: '1237'},
+    //             expected: 8005, name: 'Not able to verify with wrong otp.'
+    //         },
+    //         {
+    //             args: { password: config.PASSWORD, phone: config.PHONE, firebaseToken: config.FIREBASE_TOKEN, deviceId: config.DEVICEID, otp: '0'},
+    //             expected: 8005, name: 'Not able to verify without otp.'
+    //         },
+    //         {
+    //             args: { password: config.PASSWORD, phone: config.PHONE, firebaseToken: config.FIREBASE_TOKEN, deviceId: config.DEVICEID, otp: config.OTP},
+    //             expected: 200, name: '[Correct] able to verify otp with different device ID (compare with login).'
+    //         },
+    //
+    //     ]
+    //
+    //     context(`The function only run when you login by new device. `, function () {
+    //         cases.forEach(function (test01) {
+    //             it(test01.name, async function () {
+    //                 let res = await callApi(link, test01.args, config.BASIC_TOKEN)
+    //                 if (res.err == 200 && res.token) {
+    //                     config.DEVICEID = newDevice;
+    //                     bearerToken = res.token.token
+    //                 }
+    //                 //console.log(test01.name, res)
+    //                 assert.equal(res.err, test01.expected);
+    //             })
+    //         })
+    //     })
+    // })
+
+});
+
+describe('[SUBSCRIBER] Move Money (Wallet to Bank)', () => {
+    describe('[Subscriber] Request', () => {
+        let linkTransRequest = config.PATH_REQUEST_TRANSACTION;
+        let cases = [
+            {
+                args: {
+                    SERVICEID: config.SERVICES.TRANSFER_WALLET,
+                    SENDERPHONE: config.PHONE,
+                    SENDERCLIENT: 'customer',
+                    AMOUNT: '1',
+                    CURRENCY: 'THB',
+                    MESSAGE: 'TESTING',
+                    MessageType: 'FO',
+                    DEVICEID: config.DEVICEID,
+                    RECEIVERPHONE: '09506569669',
+                    RECEIVERCLIENT: 'customer',
+                },
+                expected: 9059, name: 'Should not allow transaction under 10MMK.', case: 1
+            },
+            {
+                args: {
+                    SERVICEID: config.SERVICES.TRANSFER_WALLET,
+                    SENDERPHONE: config.PHONE,
+                    SENDERCLIENT: 'customer',
+                    AMOUNT: '1000',
+                    CURRENCY: 'USD',
+                    MESSAGE: 'TESTING',
+                    MessageType: 'FO',
+                    DEVICEID: config.DEVICEID,
+                    RECEIVERPHONE: '09506569669',
+                    RECEIVERCLIENT: 'customer',
+
+                },
+                expected: 9007, name: 'Should not allow Unsupported currency. [Wallet->Bank]', case: 2
+            },
+            {
+                args: {
+                    SERVICEID: 'wrong_service_id_format9022',
+                    SENDERPHONE: config.PHONE,
+                    SENDERCLIENT: 'customer',
+                    AMOUNT: '1000',
+                    CURRENCY: 'THB',
+                    MESSAGE: 'TESTING',
+                    MessageType: 'FO',
+                    DEVICEID: config.DEVICEID,
+                    RECEIVERPHONE: '09506569669',
+                    RECEIVERCLIENT: 'customer',
+                },
+                expected: 7001, name: 'Should not allow invalid serviceId format', case: 3
+            },
+
+            {
+                args: {
+                    SERVICEID: config.SERVICES.TRANSFER_WALLET,
+                    SENDERPHONE: config.PHONE,
+                    SENDERCLIENT: 'customer',
+                    AMOUNT: '1000',
+                    CURRENCY: 'THB',
+                    MESSAGE: 'TESTING',
+                    MessageType: 'FO',
+                    DEVICEID: config.DEVICEID,
+                    RECEIVERPHONE: '09506569669',
+                    RECEIVERCLIENT: 'customer',
+                },
+                expected: 200, name: '[Correct] Must be able to move money with correct param.', case: 4,
+                mapping: [
+                    { name: 'transRefId', variable: 'data.transRefId', datatype: 'string' }
+                ]
+            },
+
+        ]
+        cases.forEach(function (testcase) {
+            test(testcase.name, async function () {
+                let res = await callApi(linkTransRequest, testcase.args, `Bearer ${dataCache.bearerToken}`)
+                console.log(testcase.name, res)
+                if (testcase.case == 4 && res.err == 200 && res.data) {
+                    mapData(res, dataCache, testcase.mapping);
+                }
+                expect(res.err).toBe(testcase.expected);
+            })
+
+        })
+    })
+    describe('Confirm Move Money wallet-bank', () => {
+        let linkTransConfirm = config.PATH_CONFIRM_TRANSACTION;
+        let cases = [
+            {
+                args: { MessageType: 'FO', TRANSREFID: dataCache.transRefId, DEVICEID: config.DEVICEID },
+                expected: 200, name: '[Correct] In case Move Money wallet-bank', case: 1
+            },
+
+        ]
+
+        cases.forEach(function (testcase) {
+            test(testcase.name, async function () {
+                testcase.args.TRANSREFID = dataCache.transRefId;
+                let res = await callApi(linkTransConfirm, testcase.args, `Bearer ${dataCache.bearerToken}`)
+
+                console.log(testcase.name, res)
+                expect(res.err).toBe(testcase.expected);
+            })
+
+        })
+    })
+    describe('verify Move Money wallet-bank', () => {
+        let linkverifyTrans = config.PATH_VERIFY_TRANSACTION;
+        let cases = [
+            {
+                args: { OTP: config.OTP, MessageType: 'FO', TRANSREFID: dataCache.transRefId, PIN: config.PASSWORD },
+                expected: 200, name: '[Correct] In case Move Money wallet-bankMove Money wallet-bank', case: 1
+            },
+
+        ]
+        cases.forEach(function (testcase) {
+            test(testcase.name, async function () {
+                testcase.args.TRANSREFID = dataCache.transRefId;
+                let res = await callApi(linkverifyTrans, testcase.args, `Bearer ${dataCache.bearerToken}`)
+                console.log(testcase.name, res)
+                expect(res.err).toBe(testcase.expected);
+                expect(res.data.transaction).not.toBe(null);
+                expect(res.data.transaction.sender.phone).not.toBe(null);
+                expect(res.data.transaction.sender.name).not.toBe(null);
+                expect(res.data.transaction.receiver.phone).not.toBe(null);
+                expect(res.data.transaction.receiver.name).not.toBe(null);
+            })
+
+        })
+    })
+})
+
+
+describe('Test Crypto Function', () => {
+    let cases = [
+        {
+            args: { input: 'abc' },
+            expected: '900150983CD24FB0D6963F7D28E17F72', name: ' Should not return encoded data', case: 1
+        }
+    ]
+    // describe(`Check password strength`, function () {
+    cases.forEach(function (testcase) {
+
+        test(testcase.name, async function () {
+            let res = callFunc(require('../api/services/crypto'), 'md5', testcase.args)
+            expect(res).toBe(testcase.expected);
+        })
+    })
+    // })
+})
+//
+// describe('Test Async Function', () => {
+//     let cases = [
+//         {
+//             args: ['http://localhost:2222/api/user/login', {password: config.PASSWORD, phone: '09999999999', firebaseToken: config.FIREBASE_TOKEN, deviceId: config.DEVICEID}],
+//             expected: '900150983CD24FB0D6963F7D28E17F72', name: ' Should not return encoded data', case: 1
+//         }
+//     ]
+//     // describe(`Check password strength`, function () {
+//     cases.forEach(function (testcase) {
+//
+//         it(testcase.name, async function () {
+//             let res = await callAsyncFunc(require('../api/services/http'), 'post', testcase.args)
+//             expect(res).toBe(testcase.expected);
+//         })
+//     })
+//     // })
+// })
+
+
